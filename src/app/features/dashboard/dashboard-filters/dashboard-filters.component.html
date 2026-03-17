@@ -1,0 +1,20 @@
+<div class="filters">
+  @for (filter of filters(); track filter.id) {
+    <div class="filters__item">
+      <app-dropdown-select
+        [placeholder]="filter.placeholder"
+        [options]="filter.options"
+        [selectedValue]="filter.selectedValue"
+        (valueChange)="onFilterChange(filter.id, $event)"
+      />
+    </div>
+  }
+  <div class="filters__item">
+    <app-action-button
+      label="Filter"
+      variant="primary"
+      type="button"
+      (click)="onApply()"
+    />
+  </div>
+</div>

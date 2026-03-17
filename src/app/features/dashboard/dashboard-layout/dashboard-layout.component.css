@@ -1,0 +1,159 @@
+/* ========== Desktop (default) ========== */
+.dashboard-layout {
+  display: block;
+  min-height: 100vh;
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  background: var(--dashboard-main-bg);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-main__inner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-main__map-wrap {
+  flex: 1;
+  min-height: 20rem;
+  min-width: 0;
+}
+
+.dashboard-main__map-wrap app-dashboard-map-placeholder {
+  display: block;
+  height: 100%;
+  min-height: 24rem;
+}
+
+/* ========== Mobile: sidebar is overlay, one toggle, main is full width ========== */
+@media (max-width: 768px) {
+  .dashboard-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  .dashboard-layout__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    background: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .dashboard-layout__backdrop--visible {
+    display: block;
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* Sidebar: fixed overlay from left; when collapsed, slide off-screen */
+  .dashboard-layout__sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 999;
+    width: min(85vw, 18rem);
+    min-width: min(85vw, 18rem);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s ease;
+  }
+
+  .dashboard-layout__sidebar--collapsed {
+    transform: translateX(-100%);
+    min-width: 0;
+    box-shadow: none;
+  }
+
+  /* Toggle: icon-only, no background – clean and small on mobile */
+  .dashboard-layout__toggle {
+    position: fixed;
+    top: 0.875rem;
+    left: 0.5rem;
+    z-index: 1001;
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0.375rem;
+    box-shadow: none;
+    color: var(--dashboard-text-primary);
+    transition: left 0.25s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .dashboard-layout__toggle:active {
+    background: rgba(184, 198, 220, 0.2);
+  }
+
+  /* When sidebar is open: light background so close chevron is visible over dimmed backdrop */
+  .dashboard-layout__sidebar:not(.dashboard-layout__sidebar--collapsed) ~ .dashboard-layout__toggle {
+    left: min(85vw, 18rem);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(184, 198, 220, 0.4);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .dashboard-layout__sidebar:not(.dashboard-layout__sidebar--collapsed) ~ .dashboard-layout__toggle:active {
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  .dashboard-layout__toggle .dashboard-layout__toggle-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .dashboard-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    width: 100%;
+    padding: 1rem;
+    padding-left: 2.75rem; /* space for small icon toggle */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dashboard-main__inner {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dashboard-main__map-wrap {
+    min-height: 16rem;
+  }
+
+  .dashboard-main__map-wrap app-dashboard-map-placeholder {
+    min-height: 18rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-main {
+    padding: 0.75rem;
+    padding-left: 2.75rem;
+  }
+
+  .dashboard-main__map-wrap {
+    min-height: 14rem;
+  }
+
+  .dashboard-main__map-wrap app-dashboard-map-placeholder {
+    min-height: 16rem;
+  }
+}

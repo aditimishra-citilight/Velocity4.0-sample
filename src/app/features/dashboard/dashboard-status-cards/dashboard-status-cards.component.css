@@ -1,0 +1,139 @@
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  background: linear-gradient(180deg, var(--theme-lavender, #BED1EE) 0%, rgba(190, 209, 238, 0.4) 100%);
+  border: 1px solid var(--dashboard-border);
+  border-radius: var(--theme-radius, 0.5rem);
+  box-shadow: 0 2px 8px rgba(143, 167, 204, 0.12);
+}
+
+.status-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--dashboard-text-primary);
+  transition: opacity var(--duration-fast) var(--ease-out-smooth);
+}
+
+.status-bar__item:hover {
+  opacity: 0.9;
+}
+
+.status-bar__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.status-bar__dot--red {
+  background: var(--status-red);
+}
+
+.status-bar__dot--yellow {
+  background: var(--status-yellow);
+}
+
+.status-bar__dot--green {
+  background: var(--status-green);
+}
+
+.status-bar__dot--grey {
+  background: var(--status-grey);
+}
+
+.status-bar__dot--orange {
+  background: var(--status-orange);
+}
+
+.status-bar__dot--blue {
+  background: var(--status-blue);
+}
+
+.status-bar__dot--black {
+  background: var(--status-black);
+}
+
+.status-bar__label {
+  white-space: nowrap;
+}
+
+.status-bar__export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--dashboard-text-muted);
+  cursor: pointer;
+  border-radius: 0.25rem;
+  transition: color var(--duration-fast) var(--ease-out-smooth),
+    background var(--duration-fast) var(--ease-out-smooth);
+}
+
+.status-bar__export:hover {
+  color: var(--dashboard-primary);
+  background: var(--dashboard-surface-hover);
+}
+
+.status-bar__export-icon {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .status-bar {
+    gap: 0.5rem 1rem;
+    padding: 0.625rem 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .status-bar__item {
+    font-size: 0.6875rem;
+  }
+
+  .status-bar__label {
+    white-space: normal;
+    word-break: break-word;
+    max-width: 8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .status-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .status-bar__item {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid var(--dashboard-border);
+  }
+
+  .status-bar__item:last-child {
+    border-bottom: none;
+  }
+
+  .status-bar__label {
+    max-width: none;
+  }
+
+  .status-bar__export {
+    width: 1.5rem;
+    height: 1.5rem;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+  }
+}

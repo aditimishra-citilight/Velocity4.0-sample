@@ -1,0 +1,87 @@
+<app-dashboard-layout>
+  <section class="time-sync-page" aria-label="Time and Sync">
+    <header class="time-sync-page__header">
+      <h1 class="time-sync-page__title">Time &amp; Sync</h1>
+      <p class="time-sync-page__subtitle">
+        Configure time sync and mode settings for your devices.
+      </p>
+    </header>
+
+    <section class="time-sync-page__filters" aria-label="Filter devices">
+      <div class="time-sync-page__filters-row">
+        <div class="time-sync-page__filters-field">
+          <label for="zoneSelect">Zone</label>
+          <select id="zoneSelect">
+            <option value="">Select zone</option>
+            <option value="Z1">Z1</option>
+            <option value="Z2">Z2</option>
+          </select>
+        </div>
+        <div class="time-sync-page__filters-field">
+          <label for="wardSelect">Ward</label>
+          <select id="wardSelect">
+            <option value="">Select ward</option>
+            <option value="W1">W1</option>
+            <option value="W2">W2</option>
+          </select>
+        </div>
+        <div class="time-sync-page__filters-field">
+          <label for="streetSelect">Street</label>
+          <select id="streetSelect">
+            <option value="">Select street</option>
+            <option value="S1">S1</option>
+            <option value="S2">S2</option>
+          </select>
+        </div>
+        <button type="button" class="time-sync-page__filters-apply">
+          Apply
+        </button>
+      </div>
+    </section>
+
+    <section class="time-sync-page__section" aria-label="Time sync overview">
+      <h2 class="time-sync-page__section-title">Time Sync overview</h2>
+      <div class="time-sync-page__card">
+        <div class="time-sync-page__toolbar" aria-label="Time sync actions">
+          <button type="button" class="time-sync-page__toolbar-button">
+            Time Sync
+          </button>
+          <div class="time-sync-page__toolbar-search">
+            <label for="timeSyncSearch" class="time-sync-page__toolbar-search-label">
+              Search by luminaire
+            </label>
+            <input
+              id="timeSyncSearch"
+              type="text"
+              class="time-sync-page__toolbar-search-input"
+              placeholder="Enter luminaire ID"
+            />
+          </div>
+        </div>
+        <div class="time-sync-page__table-wrap">
+          <table class="time-sync-page__table">
+            <thead>
+              <tr>
+                <th>Luminaire</th>
+                <th>DevEUI</th>
+                <th>Schedule Name</th>
+                <th>RTC Status</th>
+                <th>Last Update</th>
+                <th>Status</th>
+                <th>Sync Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="7" class="time-sync-page__table-empty">
+                  Time Sync table placeholder (no data yet).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </section>
+</app-dashboard-layout>
+

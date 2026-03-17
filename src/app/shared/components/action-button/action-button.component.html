@@ -1,0 +1,11 @@
+<button
+  type="{{ type() }}"
+  class="action-btn {{ variantClass }}"
+  [class.action-btn--active]="active()"
+  [disabled]="disabled()"
+>
+  @if (icon()) {
+    <span class="action-btn__icon" [attr.data-icon]="icon()"></span>
+  }
+  <span class="action-btn__label">{{ label() }}</span>
+</button>

@@ -1,0 +1,46 @@
+<div class="burning-hour-report">
+  <div class="burning-hour-report__toolbar">
+    <button type="button" class="burning-hour-report__btn" (click)="exportToExcel()">
+      Export to Excel
+    </button>
+    <div class="burning-hour-report__search">
+      <input
+        type="text"
+        class="burning-hour-report__search-input"
+        placeholder="Search by luminaire"
+        [value]="searchTerm()"
+        (input)="onSearch($event)"
+      />
+      <span class="burning-hour-report__search-icon" aria-hidden="true">&#128269;</span>
+    </div>
+  </div>
+
+  <div class="burning-hour-report__table-wrap">
+    <table class="burning-hour-report__table">
+      <thead>
+        <tr>
+          <th>Luminaire</th>
+          <th>Date</th>
+          <th>Total lamp on time (Days)</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (rows().length === 0) {
+          <tr>
+            <td colspan="4" class="burning-hour-report__empty">No data. Select filters and apply to load data.</td>
+          </tr>
+        } @else {
+          @for (row of rows(); track row.luminaireId + row.date) {
+            <tr>
+              <td>{{ row.luminaireId }}</td>
+              <td>{{ row.date }}</td>
+              <td>{{ row.totalLampOnTimeDays }}</td>
+              <td>{{ row.location }}</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

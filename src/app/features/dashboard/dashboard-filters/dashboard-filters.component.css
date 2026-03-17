@@ -1,0 +1,99 @@
+.filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--theme-radius, 0.5rem);
+  background: linear-gradient(180deg, var(--theme-lavender, #BED1EE) 0%, rgba(190, 209, 238, 0.4) 100%);
+  border: 1px solid var(--theme-warm-gray, #D1CBCB);
+  box-shadow: 0 1px 3px rgba(196, 184, 163, 0.15);
+  min-width: 0;
+}
+
+.filters__item {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.filters__item app-dropdown-select {
+  min-width: 6.5rem;
+  display: block;
+}
+
+.filters__item app-action-button {
+  flex-shrink: 0;
+}
+
+.filters ::ng-deep .action-btn {
+  padding: 0.28rem 0.5rem;
+  font-size: 0.72rem;
+  min-height: 1.75rem;
+}
+
+/* Compact dropdown trigger when inside filters */
+.filters ::ng-deep .dropdown {
+  min-width: 6.5rem;
+}
+
+.filters ::ng-deep .dropdown__trigger {
+  padding: 0.28rem 0.45rem;
+  font-size: 0.72rem;
+  min-height: 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .filters {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .filters__item app-dropdown-select {
+    min-width: 6rem;
+  }
+
+  .filters ::ng-deep .dropdown {
+    min-width: 6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .filters {
+    gap: 0.35rem;
+    margin-bottom: 0;
+  }
+
+  .filters__item app-dropdown-select {
+    min-width: 5.5rem;
+  }
+
+  .filters ::ng-deep .dropdown {
+    min-width: 5.5rem;
+  }
+
+  .filters ::ng-deep .dropdown__trigger {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .filters__item app-dropdown-select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .filters ::ng-deep .dropdown {
+    min-width: 0;
+    width: 100%;
+  }
+}

@@ -1,0 +1,58 @@
+<app-dashboard-layout>
+  <section class="schedule-page" aria-label="Schedule list">
+    <header class="schedule-page__header">
+      <h1 class="schedule-page__title">Schedule</h1>
+      <p class="schedule-page__subtitle">
+        Manage your schedules, create new ones, and configure profiles.
+      </p>
+    </header>
+
+    <div class="schedule-page__buttons">
+      <button type="button" class="schedule-page__button schedule-page__button--primary">
+        Add LUX config
+      </button>
+      <button type="button" class="schedule-page__button schedule-page__button--secondary">
+        Create Schedule
+      </button>
+    </div>
+
+    <section class="schedule-page__section" aria-label="Schedule table">
+      <div class="schedule-page__toolbar">
+        <div class="schedule-page__toolbar-search">
+          <label for="scheduleSearch" class="schedule-page__toolbar-search-label">
+            Search by schedule name
+          </label>
+          <input
+            id="scheduleSearch"
+            type="text"
+            class="schedule-page__toolbar-search-input"
+            placeholder="Enter schedule name"
+          />
+        </div>
+      </div>
+
+      <div class="schedule-page__card">
+        <div class="schedule-page__table-wrap">
+          <table class="schedule-page__table">
+            <thead>
+              <tr>
+                <th>Schedule Name</th>
+                <th>Schedule Type</th>
+                <th>Device Type</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="4" class="schedule-page__table-empty">
+                  Schedule list placeholder (no data yet).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </section>
+</app-dashboard-layout>
+

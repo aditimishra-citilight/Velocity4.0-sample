@@ -1,0 +1,140 @@
+<app-dashboard-layout>
+  <section class="reports-page" aria-label="Reports">
+    <div class="reports-page__top">
+      <header class="reports-page__header">
+        <h1 class="reports-page__title">Reports</h1>
+        <p class="reports-page__subtitle">Choose device type and filters to view ILC or CCMS reports.</p>
+      </header>
+      <div class="reports-page__device-card">
+        <label class="reports-page__device-label" for="deviceType">Device type</label>
+        <select
+          id="deviceType"
+          class="reports-page__device-select"
+          [value]="selectedDeviceType"
+          (change)="onDeviceTypeChange($any($event.target).value)"
+        >
+          <option value="ILC">ILC</option>
+          <option value="CCMS">CCMS</option>
+        </select>
+      </div>
+    </div>
+
+    @if (selectedDeviceType === 'ILC') {
+      <div class="reports-page__filters">
+        <div class="reports-page__filter">
+          <label class="reports-page__filter-label">Zone</label>
+          <input type="text" class="reports-page__filter-input" placeholder="Zone" [value]="zone()" (input)="onZoneInput($event)" />
+        </div>
+        <div class="reports-page__filter">
+          <label class="reports-page__filter-label">Ward</label>
+          <input type="text" class="reports-page__filter-input" placeholder="Ward" [value]="ward()" (input)="onWardInput($event)" />
+        </div>
+        <div class="reports-page__filter">
+          <label class="reports-page__filter-label">Street</label>
+          <input type="text" class="reports-page__filter-input" placeholder="Street" [value]="street()" (input)="onStreetInput($event)" />
+        </div>
+        <div class="reports-page__filter reports-page__filter--date">
+          <label class="reports-page__filter-label">From</label>
+          <input type="date" class="reports-page__filter-input" [value]="startDate()" (input)="onStartDateInput($event)" />
+        </div>
+        <div class="reports-page__filter reports-page__filter--date">
+          <label class="reports-page__filter-label">To</label>
+          <input type="date" class="reports-page__filter-input" [value]="endDate()" (input)="onEndDateInput($event)" />
+        </div>
+        <div class="reports-page__filter">
+          <label class="reports-page__filter-label">Device</label>
+          <input type="text" class="reports-page__filter-input" placeholder="Device" [value]="device()" (input)="onDeviceInput($event)" />
+        </div>
+        <button type="button" class="reports-page__filter-btn" (click)="applyFilters()">Filter</button>
+      </div>
+
+      <div class="reports-page__tabs" aria-label="ILC report types">
+        <button
+          type="button"
+          class="reports-page__tab"
+          [class.reports-page__tab--active]="ilcTabIndex === 0"
+          (click)="setIlcTab(0)"
+        >
+          History Data
+        </button>
+        <button
+          type="button"
+          class="reports-page__tab"
+          [class.reports-page__tab--active]="ilcTabIndex === 1"
+          (click)="setIlcTab(1)"
+        >
+          Burning hour report
+        </button>
+        <button
+          type="button"
+          class="reports-page__tab"
+          [class.reports-page__tab--active]="ilcTabIndex === 2"
+          (click)="setIlcTab(2)"
+        >
+          Consumption report
+        </button>
+      </div>
+      <div class="reports-page__content">
+        @if (ilcTabIndex === 0) {
+          <app-history-data-report />
+        }
+        @if (ilcTabIndex === 1) {
+          <app-ilc-burning-hour-report />
+        }
+        @if (ilcTabIndex === 2) {
+          <p class="reports-page__placeholder">Consumption report — coming soon.</p>
+        }
+      </div>
+    } @else if (selectedDeviceType === 'CCMS') {
+      <div class="reports-page__filters">
+        <div class="reports-page__filter">
+          <label class="reports-page__filter-label">Zone</label>
+          <input type="text" class="reports-page__filter-input" placeholder="Zone" [value]="zone()" (input)="onZoneInput($event)" />
+        </div>
+        <div class="reports-page__filter">
+          <label class="reports-page__filter-label">Ward</label>
+          <input type="text" class="reports-page__filter-input" placeholder="Ward" [value]="ward()" (input)="onWardInput($event)" />
+        </div>
+        <div class="reports-page__filter">
+          <label class="reports-page__filter-label">Street</label>
+          <input type="text" class="reports-page__filter-input" placeholder="Street" [value]="street()" (input)="onStreetInput($event)" />
+        </div>
+        <div class="reports-page__filter reports-page__filter--date">
+          <label class="reports-page__filter-label">From</label>
+          <input type="date" class="reports-page__filter-input" [value]="startDate()" (input)="onStartDateInput($event)" />
+        </div>
+        <div class="reports-page__filter reports-page__filter--date">
+          <label class="reports-page__filter-label">To</label>
+          <input type="date" class="reports-page__filter-input" [value]="endDate()" (input)="onEndDateInput($event)" />
+        </div>
+        <div class="reports-page__filter">
+          <label class="reports-page__filter-label">Device</label>
+          <input type="text" class="reports-page__filter-input" placeholder="Device" [value]="device()" (input)="onDeviceInput($event)" />
+        </div>
+        <button type="button" class="reports-page__filter-btn" (click)="applyFilters()">Filter</button>
+      </div>
+
+      <div class="reports-page__tabs" aria-label="CCMS report types">
+        <button type="button" class="reports-page__tab reports-page__tab--active">
+          CCMS All History
+        </button>
+        <button type="button" class="reports-page__tab">
+          CCMS Energy Savings Report
+        </button>
+        <button type="button" class="reports-page__tab">
+          CCMS Uptime Report
+        </button>
+        <button type="button" class="reports-page__tab">
+          CCMS Energy Consumption Report
+        </button>
+        <button type="button" class="reports-page__tab">
+          CCMS Power Failure Report
+        </button>
+      </div>
+      <div class="reports-page__content">
+        <p class="reports-page__placeholder">Coming soon</p>
+      </div>
+    }
+  </section>
+</app-dashboard-layout>
+

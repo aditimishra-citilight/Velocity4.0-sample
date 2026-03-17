@@ -1,0 +1,11 @@
+<div class="status-bar">
+  @for (card of cards(); track card.id) {
+    <div class="status-bar__item">
+      <span class="status-bar__dot" [ngClass]="indicatorClass(card.indicatorColor)" aria-hidden="true"></span>
+      <span class="status-bar__label">{{ card.label }} ({{ card.count }})</span>
+      <button type="button" class="status-bar__export" aria-label="Export {{ card.label }}" title="Export">
+        <span class="status-bar__export-icon" aria-hidden="true">↓</span>
+      </button>
+    </div>
+  }
+</div>

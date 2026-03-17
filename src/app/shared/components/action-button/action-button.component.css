@@ -1,0 +1,91 @@
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--dashboard-border);
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--dashboard-text-primary);
+  background: var(--dashboard-surface);
+  cursor: pointer;
+  transition: background 0.22s cubic-bezier(0.33, 1, 0.68, 1),
+    border-color 0.22s cubic-bezier(0.33, 1, 0.68, 1),
+    box-shadow 0.22s cubic-bezier(0.33, 1, 0.68, 1);
+  white-space: nowrap;
+  min-height: 2rem;
+  box-shadow: 0 1px 3px rgba(184, 198, 220, 0.25);
+}
+
+.action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Nav in sidebar: host must take full width so button can center text */
+:host.sidebar-nav-button {
+  display: block;
+  width: 100%;
+}
+
+.action-btn--nav {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  padding: 0.375rem 0.5rem;
+  min-height: 1.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--dashboard-sidebar-nav-text, #2d3548);
+  border: 1px solid var(--dashboard-border);
+  box-shadow: 0 1px 2px rgba(184, 198, 220, 0.2);
+}
+
+.action-btn--nav:hover:not(:disabled) {
+  background: var(--dashboard-surface-hover);
+}
+
+.action-btn--nav {
+  transition: background 0.22s cubic-bezier(0.33, 1, 0.68, 1),
+    border-color 0.22s cubic-bezier(0.33, 1, 0.68, 1),
+    box-shadow 0.22s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.action-btn--filter {
+  min-width: 6.5rem;
+  font-size: 0.75rem;
+}
+
+.action-btn--primary {
+  background: var(--dashboard-primary);
+  color: #fff;
+  border-color: var(--dashboard-primary);
+}
+
+.action-btn--primary:hover:not(:disabled) {
+  background: var(--dashboard-primary-hover);
+  border-color: var(--dashboard-primary-hover);
+}
+
+.action-btn:hover:not(:disabled):not(.action-btn--primary) {
+  background: var(--dashboard-surface-hover);
+}
+
+.action-btn--active:not(.action-btn--primary) {
+  background: var(--dashboard-surface-active);
+}
+
+/* Icon placeholders – replace with real icons or SVG */
+.action-btn__icon[data-icon="building"]::before { content: "🏢"; }
+.action-btn__icon[data-icon="document"]::before { content: "📄"; }
+.action-btn__icon[data-icon="chart"]::before { content: "📊"; }
+.action-btn__icon[data-icon="refresh"]::before { content: "🔄"; }
+.action-btn__icon[data-icon="clock"]::before { content: "🕐"; }
+.action-btn__icon[data-icon="bell"]::before { content: "🔔"; }
+.action-btn__icon[data-icon="warning"]::before { content: "⚠️"; }
+.action-btn__icon[data-icon="box"]::before { content: "📦"; }
+.action-btn__icon[data-icon="ticket"]::before { content: "🎫"; }
+.action-btn__icon[data-icon="settings"]::before { content: "⚙️"; }

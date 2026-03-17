@@ -1,0 +1,11 @@
+.report-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.report-filters__placeholder {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+

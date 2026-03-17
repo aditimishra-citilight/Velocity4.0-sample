@@ -1,0 +1,40 @@
+<header class="dashboard-header">
+  <div class="dashboard-header__left">
+    <div class="dashboard-header__logo">
+      <span class="dashboard-header__logo-mark">V4</span>
+      <span class="dashboard-header__logo-text">Velocity 4.0</span>
+    </div>
+    <nav class="dashboard-header__nav" aria-label="Main navigation">
+      <a routerLink="/dashboard" routerLinkActive="dashboard-header__nav-link--active" class="dashboard-header__nav-link">
+        Dashboard
+      </a>
+      <a routerLink="/schedule" routerLinkActive="dashboard-header__nav-link--active" class="dashboard-header__nav-link">
+        Schedules
+      </a>
+      <a routerLink="/sync-mode" routerLinkActive="dashboard-header__nav-link--active" class="dashboard-header__nav-link">
+        Sync &amp; Mode
+      </a>
+      <a routerLink="/report" routerLinkActive="dashboard-header__nav-link--active" class="dashboard-header__nav-link">
+        Reports
+      </a>
+      <a routerLink="/live-data" routerLinkActive="dashboard-header__nav-link--active" class="dashboard-header__nav-link">
+        Live Data
+      </a>
+    </nav>
+  </div>
+  <div class="dashboard-header__right">
+    <div class="dashboard-header__search">
+      <input
+        type="text"
+        class="dashboard-header__search-input"
+        placeholder="Search devices or locations"
+      />
+    </div>
+    <button type="button" class="dashboard-header__icon-button" aria-label="View alerts">
+      &#128276;
+    </button>
+    <div class="dashboard-header__user">
+      <span class="dashboard-header__user-name">Admin</span>
+    </div>
+  </div>
+</header>

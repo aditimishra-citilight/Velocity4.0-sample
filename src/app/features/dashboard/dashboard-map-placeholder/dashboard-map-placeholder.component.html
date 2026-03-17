@@ -1,0 +1,32 @@
+<div class="map-placeholder" aria-label="Map view – content loaded from API">
+  <div class="map-placeholder__grid" aria-hidden="true"></div>
+
+  <div class="map-placeholder__search-wrap">
+    <input
+      #searchInput
+      type="text"
+      class="map-placeholder__search-input"
+      placeholder="Search location…"
+      [value]="searchQuery()"
+      (input)="onSearchInput($event)"
+      aria-label="Search on map"
+    />
+    <span class="map-placeholder__search-icon" aria-hidden="true">⌕</span>
+  </div>
+
+  <div class="map-placeholder__content">
+    <span class="map-placeholder__icon" aria-hidden="true">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+    </span>
+    <span class="map-placeholder__text">Map view</span>
+    <span class="map-placeholder__hint">Map content will be loaded from API</span>
+  </div>
+  <div class="map-placeholder__controls" aria-hidden="true">
+    <button type="button" class="map-placeholder__btn" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" class="map-placeholder__btn" title="Zoom out" aria-label="Zoom out">−</button>
+    <button type="button" class="map-placeholder__btn" title="Search" aria-label="Focus search" (click)="focusSearch(searchInput)">⌕</button>
+  </div>
+</div>

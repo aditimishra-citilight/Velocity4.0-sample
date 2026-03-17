@@ -1,0 +1,356 @@
+/* ========== Theme (your palette) ========== */
+.reports-page {
+  --rp-lavender: #BED1EE;
+  --rp-warm-gray: #D1CBCB;
+  --rp-gray: #BABABA;
+  --rp-tan: #C4B8A3;
+  --rp-blue: #8FA7CC;
+  --rp-blue-dark: #6b8bb8;
+  --rp-bg: #faf9f8;
+  --rp-card: #ffffff;
+  --rp-text: #2d2a26;
+  --rp-muted: #5c5650;
+  --rp-radius: 0.5rem;
+  --rp-radius-sm: 0.375rem;
+  --rp-shadow: 0 2px 8px rgba(143, 167, 204, 0.12);
+  --rp-shadow-sm: 0 1px 3px rgba(196, 184, 163, 0.15);
+}
+
+/* ========== Page container ========== */
+.reports-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--rp-bg);
+  border-radius: var(--rp-radius);
+  border: 1px solid var(--rp-warm-gray);
+  box-shadow: var(--rp-shadow);
+  box-sizing: border-box;
+  container-type: inline-size;
+  container-name: reports;
+}
+
+/* ========== Header row: title + device type ========== */
+.reports-page__top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--rp-blue);
+}
+
+.reports-page__header {
+  min-width: 0;
+}
+
+.reports-page__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--rp-text);
+  letter-spacing: -0.01em;
+}
+
+.reports-page__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.78rem;
+  color: var(--rp-muted);
+}
+
+.reports-page__device-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--rp-radius);
+  background: linear-gradient(135deg, var(--rp-lavender) 0%, rgba(190, 209, 238, 0.7) 100%);
+  border: 1px solid var(--rp-blue);
+  box-shadow: var(--rp-shadow-sm);
+  flex-shrink: 0;
+}
+
+.reports-page__device-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--rp-text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.reports-page__device-select {
+  padding: 0.28rem 0.5rem;
+  font-size: 0.8rem;
+  border-radius: var(--rp-radius-sm);
+  border: 1px solid var(--rp-warm-gray);
+  background: var(--rp-card);
+  min-width: 6.5rem;
+  cursor: pointer;
+  color: var(--rp-text);
+}
+
+.reports-page__device-select:focus {
+  outline: none;
+  border-color: var(--rp-blue);
+  box-shadow: 0 0 0 2px rgba(143, 167, 204, 0.35);
+}
+
+/* ========== Filters: one row when space allows; wrap when narrow (e.g. sidebar open) ========== */
+.reports-page__filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--rp-radius);
+  background: linear-gradient(180deg, var(--rp-lavender) 0%, rgba(190, 209, 238, 0.4) 100%);
+  border: 1px solid var(--rp-warm-gray);
+  box-shadow: var(--rp-shadow-sm);
+}
+
+/* When container is narrow (sidebar open or small window), use 3 columns so filters wrap and stay on screen */
+@container reports (max-width: 800px) {
+  .reports-page__filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .reports-page__filter-btn {
+    grid-column: span 1;
+  }
+}
+
+@container reports (max-width: 500px) {
+  .reports-page__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reports-page__filter-btn {
+    grid-column: span 2;
+  }
+}
+
+.reports-page__filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.reports-page__filter--date {
+  min-width: 0;
+}
+
+.reports-page__filter-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--rp-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.reports-page__filter-input {
+  padding: 0.28rem 0.4rem;
+  font-size: 0.74rem;
+  border-radius: var(--rp-radius-sm);
+  border: 1px solid var(--rp-warm-gray);
+  background: var(--rp-card);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  color: var(--rp-text);
+}
+
+.reports-page__filter-input::placeholder {
+  color: var(--rp-gray);
+}
+
+.reports-page__filter-input:focus {
+  outline: none;
+  border-color: var(--rp-blue);
+  box-shadow: 0 0 0 2px rgba(143, 167, 204, 0.3);
+}
+
+.reports-page__filter-btn {
+  padding: 0.28rem 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: var(--rp-radius-sm);
+  border: none;
+  background: linear-gradient(180deg, var(--rp-blue) 0%, var(--rp-blue-dark) 100%);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(143, 167, 204, 0.4);
+  transition: transform 0.1s, box-shadow 0.2s;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.reports-page__filter-btn:hover {
+  box-shadow: 0 3px 8px rgba(143, 167, 204, 0.5);
+}
+
+.reports-page__filter-btn:active {
+  transform: scale(0.98);
+}
+
+/* ========== Tabs ========== */
+.reports-page__tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0.2rem;
+  flex-shrink: 0;
+  padding: 0.2rem 0 0;
+  border-bottom: 1px solid var(--rp-warm-gray);
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: var(--rp-radius) var(--rp-radius) 0 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reports-page__tab {
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--rp-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  border-radius: var(--rp-radius-sm) var(--rp-radius-sm) 0 0;
+}
+
+.reports-page__tab:hover {
+  background: var(--rp-lavender);
+  color: var(--rp-text);
+}
+
+.reports-page__tab--active {
+  background: var(--rp-card);
+  font-weight: 600;
+  color: var(--rp-blue-dark);
+  border-color: var(--rp-warm-gray);
+  border-bottom: 1px solid var(--rp-card);
+  margin-bottom: -1px;
+  box-shadow: 0 -2px 6px rgba(143, 167, 204, 0.15);
+}
+
+/* ========== Content area (table scrolls inside) ========== */
+.reports-page__content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0;
+  background: var(--rp-card);
+  border: 1px solid var(--rp-warm-gray);
+  border-top: none;
+  border-radius: 0 0 var(--rp-radius) var(--rp-radius);
+  box-shadow: var(--rp-shadow-sm);
+}
+
+.reports-page__content app-history-data-report,
+.reports-page__content .history-report-host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.reports-page__placeholder {
+  margin: 1rem;
+  font-size: 0.85rem;
+  color: var(--rp-muted);
+}
+
+/* ========== Viewport fallback: if container queries not supported ========== */
+@media (max-width: 900px) {
+  .reports-page__filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .reports-page__filter-btn {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .reports-page__top {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-page__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reports-page__filter-btn {
+    grid-column: span 2;
+  }
+}
+
+/* ========== Mobile: compact layout, ensure table scrolls ========== */
+@media (max-width: 768px) {
+  .reports-page {
+    padding: 0.5rem 0.6rem 0.75rem;
+    min-height: 0;
+    overflow: hidden;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  .reports-page__title {
+    font-size: 1rem;
+  }
+
+  .reports-page__subtitle {
+    font-size: 0.72rem;
+  }
+
+  .reports-page__device-card {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .reports-page__content {
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .reports-page__content app-history-data-report,
+  .reports-page__content .history-report-host {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 480px) {
+  .reports-page {
+    padding: 0.4rem 0.5rem 0.6rem;
+  }
+
+  .reports-page__filters {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .reports-page__tab {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.72rem;
+  }
+}
